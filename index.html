@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cloud Academy | IT Training Institute</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #0f172a; --accent: #3b82f6; --bg-light: #f8fafc; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-light); color: #1e293b; overflow-x: hidden; }
+
+        /* Navbar */
+        nav { background: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .logo { font-weight: 900; font-size: 1.8rem; text-transform: uppercase; color: #0f172a; }
+        .logo span { color: var(--accent); }
+        .mail-btn { font-size: 1.8rem; color: #ef4444; text-decoration: none; }
+
+        /* BRAND TITLE (AS PER YOUR ORIGINAL) */
+        .brand-header { padding: 60px 20px; text-align: center; background: white; }
+        .main-title {
+            font-size: 6.5vw; font-weight: 900; text-transform: uppercase; margin: 0; line-height: 1;
+            background: linear-gradient(to right, #3b82f6, #9333ea, #ef4444, #22c55e);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.1));
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80');
+            background-size: cover; height: 35vh; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; padding: 0 20px;
+        }
+
+        /* Sections */
+        .section-title { text-align: center; margin: 50px 0 30px; }
+        .line { width: 60px; height: 4px; background: var(--accent); margin: 10px auto; border-radius: 2px; }
+
+        /* Course Cards with 10 Lines */
+        .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 0 5%; }
+        .course-card { background: white; padding: 25px; border-radius: 15px; border: 1px solid #e2e8f0; cursor: pointer; transition: 0.3s; }
+        .course-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .details { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; font-size: 0.85rem; color: #64748b; line-height: 1.7; text-align: left; }
+        .course-card.active .details { max-height: 400px; padding-top: 15px; border-top: 1px solid #f1f5f9; margin-top: 10px; }
+
+        /* Forms */
+        .form-section { max-width: 600px; margin: 0 auto 50px; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .input-group { margin-bottom: 15px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+        .form-control { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+        .btn-submit { background: var(--primary); color: white; width: 100%; padding: 15px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+
+        /* Global & Partners Tags */
+        .tag-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 0 5%; margin-bottom: 40px; }
+        .tag-box { background: white; border: 1px solid #e2e8f0; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; }
+
+        /* Trainer Modal */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); }
+        .modal-content { background: white; margin: 10% auto; padding: 30px; width: 90%; max-width: 450px; border-radius: 20px; position: relative; }
+
+        /* Payment Link Button */
+        .confirm-section { text-align: center; padding: 60px 20px; background: linear-gradient(135deg, #3b82f6, #0f172a); color: white; margin-top: 50px; }
+        .confirm-btn { display: inline-block; background: #22c55e; color: white; text-decoration: none; padding: 20px 45px; font-size: 1.5rem; font-weight: 900; border-radius: 50px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 70% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        footer { background: var(--primary); color: white; text-align: center; padding: 40px 20px 100px; }
+        .sticky-bar { position: fixed; bottom: 0; width: 100%; display: flex; height: 60px; z-index: 1500; }
+        .s-btn { flex: 1; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">THE CLOUD <span>ACADEMY</span></div>
+        <a href="mailto:thecloudacademy406@gmail.com" class="mail-btn"><i class="fas fa-envelope"></i></a>
+    </nav>
+
+    <header class="brand-header"><h1 class="main-title">The Cloud Academy</h1></header>
+
+    <section class="hero">
+        <h2>Global IT Certification Training</h2>
+        <p>Serving Students in USA | UK | France | Qatar | India</p>
+    </section>
+
+    <div class="section-title"><h2>Specialized Courses</h2><div class="line"></div></div>
+    <div class="course-grid" id="courseGrid"></div>
+
+    <div style="text-align: center; margin: 40px 0;">
+        <button onclick="document.getElementById('tModal').style.display='block'" style="background:transparent; border: 2px solid #3b82f6; color:#3b82f6; padding: 12px 25px; border-radius: 50px; font-weight: 700; cursor: pointer;">JOIN AS A TRAINER</button>
+    </div>
+
+    <div class="section-title"><h2>International Reach</h2><div class="line"></div></div>
+    <div class="tag-wrap">
+        <div class="tag-box">USA</div><div class="tag-box">UK</div><div class="tag-box">France</div><div class="tag-box">Qatar</div><div class="tag-box">India</div>
+    </div>
+
+    <div class="section-title"><h2>Course Enquiry</h2><div class="line"></div></div>
+    <div class="form-section">
+        <form id="enqForm">
+            <div class="input-group"><label>Your Name</label><input type="text" id="enqName" class="form-control" placeholder="Enter Full Name" required></div>
+            <div class="input-group">
+                <label>Select Course</label>
+                <select id="enqCourse" class="form-control">
+                    <option>Azure</option><option>AWS</option><option>DevOps</option><option>SAP</option><option>Full Stack</option><option>Cyber Security</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-submit">Send Enquiry via WhatsApp</button>
+        </form>
+    </div>
+
+    <div class="section-title"><h2>Placement Partners</h2><div class="line"></div></div>
+    <div class="tag-wrap">
+        <div class="tag-box">Thales</div><div class="tag-box">Accenture</div><div class="tag-box">EY</div><div class="tag-box">HCL</div><div class="tag-box">Infosys</div><div class="tag-box">NTT Data</div>
+    </div>
+
+    <section class="confirm-section">
+        <h2>Take the Next Step in Your Career</h2><br>
+        <a href="payment.html" class="confirm-btn">CONFIRM ADMISSION NOW</a>
+    </section>
+
+    <footer><p>&copy; 2026 The Cloud Academy | All Rights Reserved</p></footer>
+
+    <div id="tModal" class="modal">
+        <div class="modal-content">
+            <h3 style="text-align:center; margin-bottom:20px;">Trainer Application</h3>
+            <form id="trainerForm">
+                <div class="input-group"><label>Full Name</label><input type="text" id="tName" class="form-control" required></div>
+                <div class="input-group"><label>Experience (Years)</label><input type="text" id="tExp" class="form-control" required></div>
+                <div class="input-group"><label>Expertise Skills</label><input type="text" id="tSkill" class="form-control" required></div>
+                <button type="submit" class="btn-submit" style="background:#22c55e;">Apply Now</button>
+                <button type="button" onclick="document.getElementById('tModal').style.display='none'" style="background:none; border:none; color:red; width:100%; margin-top:15px; cursor:pointer; font-weight:700;">Close</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="sticky-bar">
+        <a href="tel:+919958201323" class="s-btn" style="background: #3b82f6;"><i class="fas fa-phone-alt"></i> Call</a>
+        <a href="https://wa.me/919958201323" class="s-btn" style="background: #22c55e;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+
+    <script>
+        const courseData = ["Azure Cloud", "AWS Cloud", "DevOps", "SAP Training", "Full Stack Development", "Cyber Security", "Linux Administration", "GCP"];
+        const grid = document.getElementById('courseGrid');
+        
+        courseData.forEach(c => {
+            const card = document.createElement('div');
+            card.className = 'course-card';
+            card.innerHTML = `<h3>${c}</h3><p style="color:#3b82f6; font-size:0.8rem; font-weight:700;">Click for Details</p>
+                <div class="details">
+                    • 100% Practical Sessions<br>• Real-time Live Projects<br>• Certification Training<br>• Resume Building Support<br>• Job Interview Prep<br>
+                    • Expert Industry Mentors<br>• Flexible Class Timings<br>• Dedicated Lab Support<br>• Lifetime Study Access<br>• Placement Assistance
+                </div>`;
+            card.onclick = function() { this.classList.toggle('active'); };
+            grid.appendChild(card);
+        });
+
+        // WhatsApp Forms
+        document.getElementById('enqForm').onsubmit = (e) => {
+            e.preventDefault();
+            const msg = `Hi Cloud Academy, My Name is ${document.getElementById('enqName').value}. I'm interested in the ${document.getElementById('enqCourse').value} course.`;
+            window.open(`https://wa.me/919958201323?text=${encodeURIComponent(msg)}`, '_blank');
+        };
+
+        document.getElementById('trainerForm').onsubmit = (e) => {
+            e.preventDefault();
+            const msg = `Trainer Application: Name: ${document.getElementById('tName').value}, Exp: ${document.getElementById('tExp').value}, Skills: ${document.getElementById('tSkill').value}`;
+            window.open(`https://wa.me/919958201323?text=${encodeURIComponent(msg)}`, '_blank');
+        };
+    </script>
+</body>
+</html>
